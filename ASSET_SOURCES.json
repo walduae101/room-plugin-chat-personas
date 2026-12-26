@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "plugin": "room-plugin-chat-personas",
+  "license": "MIT",
+  "assets": [
+    {
+      "path": "assets/icon.svg",
+      "kind": "svg-icon",
+      "origin": "original",
+      "license": "MIT",
+      "notes": "Hand-authored monochrome vector mark using currentColor stroke for Cloudroom plugin branding."
+    },
+    {
+      "path": "src/app/sounds.ts",
+      "kind": "procedural-audio",
+      "origin": "original",
+      "license": "MIT",
+      "notes": "All notification chimes are synthesized at runtime via Web Audio API oscillators. No external or third-party WAV/MP3 files are bundled or copied."
+    },
+    {
+      "path": "src/server/native-sound.ts",
+      "kind": "system-audio-hook",
+      "origin": "original",
+      "license": "MIT",
+      "notes": "Optional Windows-only playback of the user's locally installed OpenAI Codex app WAV or built-in Windows notification WAV in place via System.Media.SoundPlayer. Zero copyrighted audio files are copied, bundled, or transmitted."
+    },
+    {
+      "path": "app.css",
+      "kind": "stylesheet",
+      "origin": "original",
+      "license": "MIT",
+      "notes": "Uses system and open fallback font stacks only (no proprietary font files bundled) and derives theme surfaces from Cloudroom CSS variables."
+    }
+  ]
+}
