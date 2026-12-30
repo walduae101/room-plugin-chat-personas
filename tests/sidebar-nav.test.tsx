@@ -75,6 +75,15 @@ describe("Antigravity + Codex sidebar navigation bridge & registration", () => {
     expect(grouped.moreItems.map((i) => i.label)).toEqual(["GitHub", "Tasks"]);
   });
 
+  it("gives Executive Center its place at the top, with its own name", () => {
+    const grouped = partitionSidebarItems([
+      panelItem("executive-center", "executive-center", "Executive Center"),
+      panelItem("github", "github", "GitHub"),
+    ]);
+    expect(grouped.commandCenter?.label).toBe("Executive Center");
+    expect(grouped.moreItems.map((i) => i.label)).toEqual(["GitHub"]);
+  });
+
   it("activates footer Loops and Sites through the registered sidebar bridge", () => {
     const activate = vi.fn();
     const items = [

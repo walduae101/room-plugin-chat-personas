@@ -45,9 +45,14 @@ room-cli plugin install ./room-plugin-chat-personas
 
 ## 1-Click Auto-Update Bar & Setup Sync
 
-Checks installed plugins for compatible GitHub/npm updates every 30 minutes (and optionally checks a `walduae101/cloudroom-exact-setup` manifest URL). When an update is ready, a compact top pill appears (**`Update ready · Running agents resume automatically. [Update now]`**), applying updates in-place without uninstalling plugins or losing settings/data.
+Checks installed plugins for compatible GitHub/npm updates every 30 minutes, and optionally the setup file at an address you enter in its settings. When an update is ready, a compact top pill appears (**`Update ready · Running agents resume automatically. [Update now]`**), applying updates in-place without uninstalling plugins or losing settings/data.
 
 If you have overlapping plugins enabled (`beautiful-chat`, `image-preview`, `clickable-local-link`, or `followups`), disable or remove them while using Chat Personas to prevent duplicate CSS or preview layers.
+
+## Good to know
+
+- **Enter improves a message first.** In the `Auto` mode of the Prompt Enhancer, Enter rewrites a message of three words or more and shows it to you. Press Enter again to send it, or Ctrl+Enter to send your own words. Set the mode to `Manual` or `Off` to stop this.
+- **A short rule for the agents.** The Ponytail setting (`Full` by default) tells agents to make the smallest complete change. The plugin also writes this mode to the settings file of the separate Ponytail tool (`%APPDATA%\ponytail\config.json` on Windows). `Off` stops the rule.
 
 ## Development
 

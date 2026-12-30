@@ -1395,7 +1395,7 @@ function PersonaSettingsStudio() {
                 id="cp-setup-sync-url"
                 type="url"
                 className="cp-sync-url-input"
-                placeholder="https://raw.githubusercontent.com/walduae101/cloudroom-exact-setup/main/setup-manifest.json"
+                placeholder="https://raw.githubusercontent.com/<owner>/<repository>/main/setup-manifest.json"
                 value={prefs.setupSyncUrl}
                 onChange={(event) => persistDebounced({ setupSyncUrl: event.target.value })}
               />
@@ -1778,7 +1778,6 @@ function CompactNavigation({
           <SidebarNavRow
             item={groups.commandCenter}
             iconKind="command-center"
-            labelOverride="Command Center"
             active={groups.commandCenter.id === activeItemId}
             className="cp-side-row"
             onActivate={experimental_activate}

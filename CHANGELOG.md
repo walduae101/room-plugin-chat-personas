@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-30
+
+- Works with [Executive Center](https://github.com/walduae101/room-plugin-executive-center), the new name of our Command Center: its row at the top of the sidebar, and no guessed follow-ups in its chats, because its managers propose the next step themselves. Chats and boards with the old name keep working.
+- The row in the sidebar shows the name that the plugin gives itself.
+- The introduction now says what Enter does in the Auto mode of the Prompt Enhancer, and what the Ponytail setting changes.
+
 ## 1.0.0 — 2026-12-26
 
 - Public GitHub release (`https://github.com/walduae101/room-plugin-chat-personas`).

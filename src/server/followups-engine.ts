@@ -798,6 +798,8 @@ export function createFollowupsEngine(
     const override = await readOverride(thread.id);
     if (override === false) return false;
     if (override !== true && prefs.followupsMode !== "auto") return false;
+    // Its managers propose orders on a card of their own, so a guess here would only cost a model call.
+    if (override !== true && (thread.originPluginId === "executive-center" || thread.originPluginId === "command-center")) return false;
 
     const activeKids =
       typeof thread.activeBackgroundAgentCount === "number"

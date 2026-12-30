@@ -29,7 +29,7 @@ export const SOUND_SAMPLE_MAX = 10;
 export const CROSS_PLUGIN_SOUND_LOCK_KEY = "cc-cp-sound-lock:v1";
 export const CROSS_PLUGIN_SOUND_CHANNEL = "cc-cp-sound-bus:v1";
 
-export type CrossPluginSoundSource = "chat-personas" | "command-center";
+export type CrossPluginSoundSource = "chat-personas" | "executive-center" | "command-center";
 
 export type CrossPluginSoundLockRecord = {
   source: CrossPluginSoundSource;
@@ -163,7 +163,7 @@ export function tryAcquireCrossPluginSoundLock(input: {
       // Avoid chat-personas chiming right after Command Center approval/escalation.
       if (
         input.source === "chat-personas" &&
-        prev.source === "command-center" &&
+        (prev.source === "executive-center" || prev.source === "command-center") &&
         (prev.kind === "cc_approval" ||
           prev.kind === "approval" ||
           prev.kind === "cc_escalation" ||

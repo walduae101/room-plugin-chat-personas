@@ -152,6 +152,9 @@ describe("native Follow-ups v2 engine", () => {
     await engine.handleThreadIdle({ id: "thr_sub", parentThreadId: "thr_main" });
     // Pending interaction is skipped
     await engine.handleThreadIdle({ id: "thr_int", hasPendingInteraction: true });
+    // Command Center shows what its managers propose, and nobody sees a guess there
+    await engine.handleThreadIdle({ id: "thr_gm", originPluginId: "command-center" });
+    await engine.handleThreadIdle({ id: "thr_gm", originPluginId: "executive-center" });
     expect(complete).not.toHaveBeenCalled();
 
     // Thread with active children waits until child settles

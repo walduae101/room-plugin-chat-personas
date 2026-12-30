@@ -28,7 +28,8 @@ export type DirectorState = {
 
 const FOOTER_LOOPS_PLUGIN_ID = "automations";
 const FOOTER_SITES_PLUGIN_ID = "sites";
-const COMMAND_CENTER_PLUGIN_ID = "command-center";
+/** Command Center is the old name of Executive Center. */
+const COMMAND_CENTER_PLUGIN_IDS: readonly string[] = ["executive-center", "command-center"];
 
 /**
  * Partitions Cloudroom's host sidebar navigation items into the curated
@@ -65,7 +66,7 @@ export function partitionSidebarItems(
       continue;
     }
     if (item.action.kind === "open-plugin-panel") {
-      if (!commandCenter && item.action.pluginId === COMMAND_CENTER_PLUGIN_ID) {
+      if (!commandCenter && COMMAND_CENTER_PLUGIN_IDS.includes(item.action.pluginId)) {
         commandCenter = item;
         continue;
       }
